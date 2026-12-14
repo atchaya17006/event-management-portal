@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Event Management Portal</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#register">Register</a>
+            <a href="#admin">Admin</a>
+            <button id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h2>Discover Amazing Events</h2>
+        <p>Explore upcoming events and register for your favorites!</p>
+        <a href="#events" class="main-btn">Explore Events</a>
+    </section>
+
+    <section id="events">
+        <h2>Upcoming Events</h2>
+        <div id="eventList" class="event-container"></div>
+    </section>
+
+    <section id="register">
+        <h2>Event Registration</h2>
+
+        <form id="registrationForm">
+            <input type="text" id="name" placeholder="Your Full Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <select id="eventName" required>
+                <option value="">Select an Event</option>
+            </select>
+            <button type="submit">Register Now</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <section id="admin">
+        <h2>Admin Login</h2>
+
+        <div id="loginBox">
+            <input type="text" id="adminUser" placeholder="Username">
+            <input type="password" id="adminPass" placeholder="Password">
+            <button onclick="adminLogin()">Login</button>
+            <p id="loginMessage"></p>
+        </div>
+
+        <div id="dashboard" hidden>
+            <h2>Admin Dashboard</h2>
+            <p id="totalCount"></p>
+            <button onclick="logout()">Logout</button>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reg ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Event</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Event Management Portal</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
